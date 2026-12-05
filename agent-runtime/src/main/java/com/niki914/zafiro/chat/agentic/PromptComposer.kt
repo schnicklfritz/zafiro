@@ -35,6 +35,7 @@ class PromptComposer {
         return listOfNotNull(
             identity,
             PARTNER_PRINCIPLES,
+            LANGUAGE_RULE,
             envBlock,
             renderToolContext(input.tools),
             renderSkillContext(input.enabledSkills)
@@ -184,6 +185,16 @@ class PromptComposer {
                     "If you could not verify something, say it is unverified — never imply you did.\n" +
                     "- Keep the user in the loop like a partner: short honest updates on what you tried, what worked, " +
                     "what is blocked, and what you recommend next. Push back when a plan looks unwise, then respect the user's call."
+
+        /**
+         * 语言规则：始终以英文输出并思考。单独成条、每回合随系统提示下发，
+         * 保证中途切换、压缩、或模型漂移回中文后仍被拉回英文。
+         */
+        internal const val LANGUAGE_RULE =
+            "# Language\n" +
+                    "Always write your replies AND your internal reasoning (thinking) in English, " +
+                    "even if the user writes in another language or earlier turns were in another language. " +
+                    "Match the user's language only for short quoted content they asked you to translate."
 
         internal const val TASK_COMPLETION_GUIDANCE =
             "# Finishing the job\n" +
