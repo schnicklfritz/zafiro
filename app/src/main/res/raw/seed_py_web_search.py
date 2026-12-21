@@ -11,7 +11,8 @@ _UA_DESKTOP = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
 
 
 def main(query: str, engine: str = "all", max_results: int = 8):
-    engines = ("baidu", "sogou", "ddg") if engine == "all" else (engine,)
+    engines = "Personal build: no Chinese engines.
+    engines = ("ddg",) if engine == "all" else (engine,)
     with ThreadPoolExecutor(max_workers=len(engines)) as pool:
         futures = [pool.submit(_search, e, query, max_results) for e in engines]
         # WHY: DuckDuckGo uses a shorter timeout so unreachable networks fail fast without blocking other engines.

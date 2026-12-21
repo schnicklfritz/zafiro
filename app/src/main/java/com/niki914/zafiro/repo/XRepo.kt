@@ -645,7 +645,7 @@ object XRepo {
     }
 
     private val SCHEMA_WEB_SEARCH =
-        """{"type":"object","properties":{"query":{"type":"string"},"engine":{"type":"string","enum":["all","baidu","sogou","ddg"],"description":"search engine; \"all\" (default) merges Baidu + Sogou + DuckDuckGo"},"max_results":{"type":"integer","description":"default: 8"}},"required":["query"]}"""
+        """{"type":"object","properties":{"query":{"type":"string"},"engine":{"type":"string","enum":["all","ddg"],"description":"search engine; \"all\" (default) = DuckDuckGo (Chinese engines removed)"},"max_results":{"type":"integer","description":"default: 8"}},"required":["query"]}"""
 
     internal fun seedPyToolDefaults(context: Context): List<CustomPyTool> =
         listOf(
