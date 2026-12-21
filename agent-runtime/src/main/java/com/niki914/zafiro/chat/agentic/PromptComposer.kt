@@ -195,8 +195,7 @@ class PromptComposer {
          * so it survives compaction and model drift back into another language.
          */
         internal const val LANGUAGE_RULE =
-            "# Language (highest priority)
-" +
+            "# Language (highest priority)\n" +
                     "Always write your replies AND your internal reasoning in English. " +
                     "This overrides the language of the user message, the conversation history, " +
                     "and any example text: even if the user or earlier turns are in Chinese or " +
