@@ -435,12 +435,27 @@ class HomeChatViewModel internal constructor(
     }
 
     // WHY: Agent.conversation holds full text while TextPacer throttles display by block ID; StateFlow conflation converges to the latest full text.
+    // WHY: agent.conversation re-emits with identical content (heartbeats / pacer ticks), and
+    // rebuilding the whole turn list on every emission resets LazyList scroll offset and clears
+    // any active text selection, making long chats impossible to scroll or copy from.
+    private var lastAppliedSignature: String? = null
+
     private suspend fun applyConversation(conversation: Conversation, animateTail: Boolean = true) {
         if (conversationBeingLoaded != null && conversation.id?.value != conversationBeingLoaded) return
         val isLoadedConversation = conversation.id?.value == conversationBeingLoaded
         val target = conversation.toHomeTurns().toMutableList()
+
+        val signature = buildString {
+            append(conversation.id?.value).append('|').append(target.size).append('|')
+            val tail = target.lastOrNull()
+            append(tail?.id).append('|').append(tail?.blocks?.size).append('|')
+            append(tail?.blocks?.lastOrNull()?.hashCode()).append('|')
+            append(currentState.isGenerating)
+        }
         val loaded = !animateTail || isLoadedConversation
         if (isLoadedConversation) conversationBeingLoaded = null
+        if (signature == lastAppliedSignature) return
+        lastAppliedSignature = signature
 
         val last = target.lastOrNull()
         var paceBlockIndex = -1
