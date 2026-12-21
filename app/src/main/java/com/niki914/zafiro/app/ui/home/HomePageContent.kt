@@ -1,7 +1,7 @@
 // githooks:ignore-file file-token-limit
 package com.niki914.zafiro.app.ui.home
 
-import com.niki914.zafiro.core.logging.Logger
+import com.niki914.logging.Logger
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
