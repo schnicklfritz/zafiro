@@ -4,7 +4,7 @@ package com.niki914.zafiro.app.ui.home
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.foundation.gestures.nestedScroll
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
