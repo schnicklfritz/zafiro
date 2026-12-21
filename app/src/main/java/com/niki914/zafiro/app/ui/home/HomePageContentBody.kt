@@ -1,6 +1,10 @@
 // githooks:ignore-file file-token-limit
 package com.niki914.zafiro.app.ui.home
 
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.gestures.nestedScroll
 import android.app.Activity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
@@ -237,6 +241,22 @@ internal fun HomePageContentBody(
                                 .fillMaxSize()
                                 .then(contentBackdropModifier)
                                 .background(MaterialTheme.colorScheme.background)
+                                // WHY: a mouse wheel (scrcpy, Chromebooks, tablets) is not a drag, so
+                                // ScrollFollowState never sees it and the follow loop drags the list
+                                // back to the tail. Any upward scroll means the user wants to stay put.
+                                .nestedScroll(
+                                    remember(followBottom) {
+                                        object : NestedScrollConnection {
+                                            override fun onPreScroll(
+                                                available: Offset,
+                                                source: NestedScrollSource,
+                                            ): Offset {
+                                                if (available.y > 0.5f) followBottom.value = false
+                                                return Offset.Zero
+                                            }
+                                        }
+                                    },
+                                )
                                 .clickable(
                                     interactionSource = remember { MutableInteractionSource() },
                                     indication = null,
