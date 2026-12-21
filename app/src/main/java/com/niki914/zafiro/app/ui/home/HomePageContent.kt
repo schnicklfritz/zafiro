@@ -1,6 +1,7 @@
 // githooks:ignore-file file-token-limit
 package com.niki914.zafiro.app.ui.home
 
+import com.niki914.zafiro.core.logging.Logger
 import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ime
@@ -244,6 +245,14 @@ fun HomePageContent(
         }.collectLatest { overflow ->
             if (overflow <= 0 || !shouldFollowBottom) return@collectLatest
             if (uiState.isLoadingConversation || uiState.turns.isEmpty()) return@collectLatest
+            Logger.d(
+                "HomeScroll",
+                "snap overflow=" + overflow +
+                    " atBottom=" + isAtBottom +
+                    " firstIndex=" + listState.firstVisibleItemIndex +
+                    " total=" + listState.layoutInfo.totalItemsCount +
+                    " follow=" + shouldFollowBottom,
+            )
             listState.scrollBy(overflow.toFloat())
         }
     }
